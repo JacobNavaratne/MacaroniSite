@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>projects · Jacob</title>
     <meta name="description" content="Projects by Jacob." />
+    <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -21,26 +22,105 @@
         <p class="lede">things i've made, or will make. section / text coming soon.</p>
       </section>
 
-      <ul class="projects">
-        <li>
-          <h2>MacaroniSite</h2>
-          <p>this site.</p>
-        </li>
-        <li>
-          <h2>project title</h2>
-          <p>section / text coming soon</p>
-        </li>
-        <li>
-          <h2>project title</h2>
-          <p>section / text coming soon</p>
-        </li>
-        <li>
-          <h2>project title</h2>
-          <p>section / text coming soon</p>
-        </li>
-      </ul>
+      <section class="projects-wrap" aria-label="Projects">
+        <div class="project-controls" id="project-controls" hidden>
+          <label class="sr-only" for="project-search">search projects</label>
+          <input class="project-search" id="project-search" type="search" placeholder="search" autocomplete="off" />
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button type="button" class="filter" data-filter="all" aria-pressed="true">all</button>
+            <button type="button" class="filter" data-filter="live" aria-pressed="false">live</button>
+            <button type="button" class="filter" data-filter="building" aria-pressed="false">building</button>
+            <button type="button" class="filter" data-filter="soon" aria-pressed="false">soon</button>
+          </div>
+          <p class="project-count" id="project-count" aria-live="polite">9 projects</p>
+        </div>
+
+        <ul class="projects" id="project-list">
+          <li data-status="live">
+            <h2>Orbit</h2>
+            <p class="project__meta">2026 · live · slack, node, sqlite</p>
+            <p class="project__desc">slack bot for huddles and channel management.</p>
+            <p class="project__links">
+              <a href="https://orbit.navaratne.uk">live</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://github.com/JacobNavaratne/asteria">source</a>
+            </p>
+          </li>
+          <li data-status="live">
+            <h2>AshTec Crew Hub</h2>
+            <p class="project__meta">2026 · live · react, express, postgres</p>
+            <p class="project__desc">crew management for shows, events, attendance and support tickets.</p>
+            <p class="project__links">
+              <a href="https://ashtec.dino.icu">live</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://github.com/JacobNavaratne/AshTecCrewHub">source</a>
+            </p>
+          </li>
+          <li data-status="live">
+            <h2>as-hosting</h2>
+            <p class="project__meta">2026 · live · sveltekit, postgres</p>
+            <p class="project__desc">static site hosting for Ashford School hack club.</p>
+            <p class="project__links">
+              <a href="https://host.ashack.club">live</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://github.com/JacobNavaratne/as-hosting">source</a>
+            </p>
+          </li>
+          <li data-status="live">
+            <h2>DrawingsGone</h2>
+            <p class="project__meta">2026 · live · swift, c++</p>
+            <p class="project__desc">screen sharing with annotation layers hidden. windows and macos.</p>
+            <p class="project__links">
+              <a href="https://drawingsgone.navaratne.uk">live</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://github.com/JacobN-OpenCode/drawingsgone">source</a>
+            </p>
+          </li>
+          <li data-status="live">
+            <h2>Atrium Menu</h2>
+            <p class="project__meta">2026 · live · sveltekit, pwa</p>
+            <p class="project__desc">16:9 menu board for the Ashford School atrium. offline first.</p>
+            <p class="project__links">
+              <a href="https://atrium.navaratne.uk">live</a>
+            </p>
+          </li>
+          <li data-status="live">
+            <h2>Up vs Down</h2>
+            <p class="project__meta">2026 · live · typescript, slack</p>
+            <p class="project__desc">slick plugin for hack club's up vs down counting game.</p>
+            <p class="project__links">
+              <a href="https://github.com/JacobNavaratne/up-vs-down-slick-plugin">source</a>
+            </p>
+          </li>
+          <li data-status="live">
+            <h2>Telecast</h2>
+            <p class="project__meta">2026 · live · events</p>
+            <p class="project__desc">project live information to big screens at events.</p>
+            <p class="project__links">
+              <a href="https://github.com/JacobNavaratne/Telecast">source</a>
+            </p>
+          </li>
+          <li data-status="building">
+            <h2>MacaroniSite</h2>
+            <p class="project__meta">2026 · building · html, css</p>
+            <p class="project__desc">this site.</p>
+            <p class="project__links">
+              <a href="https://github.com/JacobNavaratne/MacaroniSite">source</a>
+            </p>
+          </li>
+          <li data-status="soon">
+            <h2>project title</h2>
+            <p class="project__meta">soon</p>
+            <p class="project__desc">section / text coming soon</p>
+          </li>
+        </ul>
+
+        <p class="empty" id="project-empty" hidden>no projects match.</p>
+      </section>
 
       <footer class="foot">© 2026 Jacob</footer>
     </main>
+
+    <script src="projects.js"></script>
   </body>
 </html>
