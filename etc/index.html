@@ -38,10 +38,26 @@
             <img class="site-button" src="https://www.trulle123.se/hackclub.png" alt="Hack Club" />
           </a>
         </div>
+
         <h3>add my button!</h3>
-        <a href="https://jacob.navaratne.uk/?utm_source=button-site&?utm_campaign=button-on-external-site" target="_blank">
-          <img class="site-button" src="https://raw.githubusercontent.com/JacobNavaratne/MacaroniSite/refs/heads/main/88x32-macaroni-button.png" alt="Jacob Navaratne">
-        </a>
+        <div class="button-wall">
+          <button
+            class="my-button"
+            id="copy-my-button"
+            type="button"
+            aria-label="Copy the HTML for my button"
+            title="click to copy"
+          >
+            <img
+              class="site-button"
+              src="https://raw.githubusercontent.com/JacobNavaratne/MacaroniSite/refs/heads/main/88x32-macaroni-button.png"
+              alt="Jacob Navaratne"
+              width="88"
+              height="31"
+            />
+          </button>
+        </div>
+        <p class="copy-note" id="copy-note" aria-live="polite">click my button to copy the html</p>
       </section>
 
       <section>
@@ -58,5 +74,45 @@
         <a href="https://github.com/JacobNavaratne/MacaroniSite/" target="_blank" rel="noopener">open the github repo</a>
       </footer>
     </main>
+
+    <script>
+      const button = document.getElementById('copy-my-button')
+      const note = document.getElementById('copy-note')
+      const defaultNote = note.textContent
+      const snippet =
+        '<a href="https://jacob.navaratne.uk/?utm_source=button-site&utm_campaign=button-on-external-site" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/JacobNavaratne/MacaroniSite/refs/heads/main/88x32-macaroni-button.png" alt="Jacob Navaratne" width="88" height="31" /></a>'
+
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text)
+          return true
+        } catch (e) {}
+
+        const field = document.createElement('textarea')
+        field.value = text
+        field.setAttribute('readonly', '')
+        field.style.position = 'fixed'
+        field.style.opacity = '0'
+        document.body.appendChild(field)
+        field.select()
+
+        let ok = false
+        try {
+          ok = document.execCommand('copy')
+        } catch (e) {}
+        field.remove()
+        return ok
+      }
+
+      let timer
+      button.addEventListener('click', async () => {
+        const ok = await copyText(snippet)
+        note.textContent = ok ? 'copied!' : 'copy failed'
+        clearTimeout(timer)
+        timer = setTimeout(() => {
+          note.textContent = defaultNote
+        }, 1800)
+      })
+    </script>
   </body>
 </html>

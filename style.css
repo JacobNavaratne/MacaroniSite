@@ -104,6 +104,15 @@ h2 {
   color: var(--strong);
 }
 
+h3 {
+  margin: 2rem 0 0.6rem;
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--strong);
+}
+
 .lede {
   max-width: 33rem;
   margin: 1.5rem 0 0 auto;
@@ -301,6 +310,37 @@ h2 {
 
 .site-button:hover {
   opacity: 0.8;
+}
+
+.my-button {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 0;
+  cursor: pointer;
+}
+
+.my-button .site-button {
+  transform: scale(1.02);
+  transform-origin: right center;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.my-button:hover .site-button,
+.my-button:focus-visible .site-button {
+  transform: scale(1);
+  opacity: 0.8;
+}
+
+.my-button:active .site-button {
+  transform: scale(0.99);
+}
+
+.copy-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
 }
 
 .stats-image {
