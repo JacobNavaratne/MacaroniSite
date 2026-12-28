@@ -418,9 +418,9 @@ h3 {
 .intro-cursor {
   position: absolute;
   left: 100%;
-  top: 0.07em;
+  top: -0.02em;
   width: 0.055em;
-  height: 0.86em;
+  height: 0.75em;
   margin-left: 0.045em;
   background: var(--accent);
   animation: intro-blink 1s steps(1) infinite;
