@@ -15,7 +15,7 @@ function apply() {
   let visible = 0
 
   for (const row of rows) {
-    const matchTag = active === 'all' || row.dataset.status === active
+    const matchTag = active === 'all' || row.dataset.category === active
     const matchQuery = !query || row.textContent.toLowerCase().includes(query)
     const show = matchTag && matchQuery
 
