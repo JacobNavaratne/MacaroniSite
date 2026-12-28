@@ -68,5 +68,14 @@
     </main>
 
     <script src="/projects.js"></script>
+    <script>
+      document.addEventListener('click', function (event) {
+        var link = event.target.closest && event.target.closest('a[href="/"]')
+        if (!link) return
+        try {
+          sessionStorage.setItem('macaroni-skip-intro', '1')
+        } catch (e) {}
+      })
+    </script>
   </body>
 </html>

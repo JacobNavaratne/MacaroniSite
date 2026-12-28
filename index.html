@@ -5,6 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>jacob navaratne</title>
     <meta name="description" content="Jacob's personal site." />
+    <script>
+      ;(function () {
+        try {
+          if (!window.matchMedia('(min-width: 761px)').matches) return
+          if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return
+
+          if (sessionStorage.getItem('macaroni-skip-intro') === '1') {
+            sessionStorage.removeItem('macaroni-skip-intro')
+            return
+          }
+
+          var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0]
+          if (nav && nav.type && nav.type !== 'navigate') return
+
+          if (document.referrer) {
+            try {
+              if (new URL(document.referrer).origin === location.origin) return
+            } catch (e) {}
+          }
+
+          document.documentElement.classList.add('intro-play')
+        } catch (e) {}
+      })()
+    </script>
     <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,5 +69,6 @@
         <a href="https://github.com/JacobNavaratne/MacaroniSite/" target="_blank" rel="noopener">open the github repo</a>
       </footer>
     </main>
+    <script src="/intro.js" defer></script>
   </body>
 </html>
