@@ -43,7 +43,7 @@
       <section class="intro">
         <h1>hi, i'm jacob</h1>
         <p class="lede">
-          you may know me as @macaroni ! i'm a <span id="age" title="born 29 May 2012 at 05:43 BST">14.58571985</span> year old teenager from the south-east england! i'm part of hack club and i like making things and doing stuff!
+          you may know me as @macaroni ! i'm a <button type="button" class="age-btn" id="age-button" title="born 29 May 2012 at 05:43 BST"><span id="age">14.58571985</span></button> year old teenager from the south-east england! i'm part of hack club and i like making things and doing stuff!
         </p>
       </section>
 
@@ -98,6 +98,14 @@
         </label>
       </footer>
     </main>
+
+    <dialog class="age-dialog" id="age-dialog" aria-labelledby="age-dialog-text">
+      <p id="age-dialog-text">this age counter is inspired by <a href="https://www.trulle123.se/" target="_blank" rel="noopener">www.trulle123.se</a> (Trulle123)</p>
+      <form method="dialog">
+        <button class="age-dialog-close" type="submit">close</button>
+      </form>
+    </dialog>
+
     <script src="/intro.js" defer></script>
     <script src="/translate.js?v=3" defer></script>
     <script>
@@ -110,6 +118,21 @@
         }
         update()
         setInterval(update, 100)
+
+        var button = document.getElementById('age-button')
+        var dialog = document.getElementById('age-dialog')
+        if (button && dialog) {
+          button.addEventListener('click', function () {
+            if (typeof dialog.showModal === 'function') dialog.showModal()
+            else dialog.setAttribute('open', '')
+          })
+          dialog.addEventListener('click', function (event) {
+            var r = dialog.getBoundingClientRect()
+            if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) {
+              dialog.close()
+            }
+          })
+        }
       })()
     </script>
     <script>
