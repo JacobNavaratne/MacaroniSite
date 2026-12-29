@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>what is this site? · jacob navaratne</title>
+    <meta name="description" content="Jacob's personal site." />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,200..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css?v=2" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="intro">
+        <p class="back"><a href="/">&lt;- back</a></p>
+        <h1>what is this page?</h1>
+        <p class="lede">people I have spoken to, met and other random things!</p>
+      </section>
+
+        <section>
+            <h2>the styling</h2>
+        </section>
+
+      <footer class="foot">
+        <p>© 2026 Jacob</p>
+        <a href="https://github.com/JacobNavaratne/MacaroniSite/" target="_blank" rel="noopener">open the github repo</a>
+        <label class="lang-wrap">
+          <span class="sr-only">Language</span>
+          <select class="lang-select" data-lang-select aria-label="Language">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="it">Italiano</option>
+            <option value="pt">Português</option>
+            <option value="nl">Nederlands</option>
+            <option value="pl">Polski</option>
+            <option value="tr">Türkçe</option>
+            <option value="ru">Русский</option>
+            <option value="uk">Українська</option>
+            <option value="ar">العربية</option>
+            <option value="hi">हिन्दी</option>
+            <option value="zh-CN">中文 (简体)</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+          </select>
+        </label>
+      </footer>
+    </main>
+    <script src="/translate.js?v=2" defer></script>
+    <script src="/projects.js"></script>
+    <script>
+      document.addEventListener('click', function (event) {
+        var link = event.target.closest && event.target.closest('a[href="/"]')
+        if (!link) return
+        try {
+          sessionStorage.setItem('macaroni-skip-intro', '1')
+        } catch (e) {}
+      })
+    </script>
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </body>
+</html>
+
