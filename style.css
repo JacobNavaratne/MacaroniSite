@@ -155,10 +155,12 @@ h3 {
   line-height: 1.22;
   letter-spacing: -0.015em;
   color: var(--strong);
+  text-decoration: none;
 }
 
 .links a:hover {
   color: var(--accent);
+  text-decoration: none;
 }
 
 .foot {
