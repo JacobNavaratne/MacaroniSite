@@ -1,0 +1,5 @@
+- finish the `/info` page 
+- add a `/contact` page with contact stuff, and maybe linkedin and stuff 
+- add like current time in the uk and/or my age to 2dp lol, like trulle's site
+- choose a proper license / copyright 
+- try to get ?utm tracking working external to vercel
