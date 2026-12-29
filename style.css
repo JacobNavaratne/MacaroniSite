@@ -511,3 +511,66 @@ body {
   background: transparent !important;
   box-shadow: none !important;
 }
+
+
+.age-btn {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  line-height: inherit;
+  text-decoration: none;
+  cursor: default;
+}
+
+.age-btn:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.age-dialog {
+  width: min(calc(100% - 2rem), 20rem);
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: inherit;
+  text-align: right;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.age-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.age-dialog p {
+  margin: 0 0 1rem;
+  line-height: 1.5;
+}
+
+.age-dialog form {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0;
+}
+
+.age-dialog-close {
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.age-dialog-close:hover {
+  color: var(--fg);
+  border-color: var(--muted);
+}
