@@ -43,7 +43,7 @@
       <section class="intro">
         <h1>hi, i'm jacob</h1>
         <p class="lede">
-          hi! you may know me as @macaroni online! i am a teenager in the south-east of england! i am part of hack club, and i love to chat to people, make things and have fun :D
+          you may know me as @macaroni ! i'm a <span id="age" title="born 29 May 2012 at 05:43 BST">14.586</span> year old teenager from the south-east england! i'm part of hack club and i like making things and doing stuff!
         </p>
       </section>
 
@@ -100,6 +100,18 @@
     </main>
     <script src="/intro.js" defer></script>
     <script src="/translate.js?v=3" defer></script>
+    <script>
+      ;(function () {
+        var born = Date.UTC(2012, 4, 29, 4, 43, 0)
+        var el = document.getElementById('age')
+        function update() {
+          var years = (Date.now() - born) / (1000 * 60 * 60 * 24 * 365.2425)
+          el.textContent = years.toFixed(3)
+        }
+        update()
+        setInterval(update, 60000)
+      })()
+    </script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>
