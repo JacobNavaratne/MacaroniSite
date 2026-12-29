@@ -59,12 +59,35 @@
   if (!hasOption(lang)) lang = 'en'
   select.value = lang
 
+  function clearTranslateCookies() {
+    var host = location.hostname
+    var domains = [null, host, '.' + host]
+    var parts = host.split('.')
+    for (var i = 1; i < parts.length - 1; i++) {
+      var parent = parts.slice(i).join('.')
+      domains.push(parent, '.' + parent)
+    }
+    var paths = ['/', location.pathname]
+    if (location.pathname.length > 1) paths.push(location.pathname.replace(/\/+$/, ''))
+    var names = ['googtrans', 'GOOGTRANS']
+    for (var n = 0; n < names.length; n++) {
+      for (var d = 0; d < domains.length; d++) {
+        for (var p = 0; p < paths.length; p++) {
+          var cookie = names[n] + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; max-age=0; path=' + paths[p] + '; SameSite=Lax'
+          if (domains[d]) cookie += '; domain=' + domains[d]
+          document.cookie = cookie
+        }
+      }
+    }
+  }
+
   select.addEventListener('change', function () {
     var next = select.value
     if (next === 'en') {
-      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'
+      clearTranslateCookies()
       setStoredLang('en')
     } else {
+      clearTranslateCookies()
       document.cookie = 'googtrans=/en/' + encodeURIComponent(next) + '; max-age=31536000; path=/; SameSite=Lax'
       setStoredLang(next)
     }
