@@ -37,6 +37,26 @@
         </div>
 
         <ul class="projects" id="project-list">
+          <li data-category="game">
+            <h2>Flappy Santa</h2>
+            <p class="project__meta">2026 &middot; shipped &middot; Godot, GDScript</p>
+            <p class="project__desc">Click the start button to play! Once the game is open, it won't start until you click the spacebar or use the cursor! Once you start, move through the icicles, jumping to get the highest score! You can click to reset!</p>
+            <p class="project__links">
+              <a href="https://jacobnavaratne.itch.io/flappy-santa">live</a>
+              <span aria-hidden="true">&middot;</span>
+              <a href="https://github.com/JacobNavaratne/Advent2-Flappy-Bird-Game">source</a>
+            </p>
+          </li>
+          <li data-category="game">
+            <h2>Duckageddon</h2>
+            <p class="project__meta">2026 &middot; shipped &middot; Godot, GDScript</p>
+            <p class="project__desc">its a pretty simple godot game! there is a home screen, where you can open the source, exit or start the game. i pretend there is 10 levels, when there is actually 11! this directly works with the theme. I also make the ducks grow exponentially and randomly. There are lots of random variables, so each level is very different from previous versions of the same level, and each level generally. It's really random, including the duck movement etc etc!</p>
+            <p class="project__links">
+              <a href="https://jacobnavaratne.itch.io/duckageddon">live</a>
+              <span aria-hidden="true">&middot;</span>
+              <a href="https://navaratne.uk/gh/duckageddon">source</a>
+            </p>
+          </li>
           <li data-category="hardware">
             <h2>Advent Ornaments</h2>
             <p class="project__meta">2026 &middot; shipped &middot; 3D Printing, 3D Modelling</p>
@@ -69,7 +89,7 @@
           </li>
           <li data-category="other">
             <h2>Xmas Notes</h2>
-            <p class="project__meta">2026 &middot; active &middot; TypeScript, Slack API, Docker, OpenCode</p>
+            <p class="project__meta">2026 &middot; shipped &middot; TypeScript, Slack API, Docker, OpenCode</p>
             <p class="project__desc">This is a bot for sending optionally anonymous christmas notes, checked by humans and delivered at the recipient&#x27;s midnight, 25 December, their local time. It has many many bonus features!</p>
             <p class="project__links">
               <a href="https://xmas.dino.icu/">live</a>
@@ -221,31 +241,9 @@
       <footer class="foot">
         <p>© 2026 Jacob</p>
         <a href="https://github.com/JacobNavaratne/MacaroniSite/" target="_blank" rel="noopener">open the github repo</a>
-        <label class="lang-wrap">
-          <span class="sr-only">Language</span>
-          <select class="lang-select" data-lang-select aria-label="Language">
-            <option value="en">English</option>
-            <option value="es">Español</option>
-            <option value="fr">Français</option>
-            <option value="de">Deutsch</option>
-            <option value="it">Italiano</option>
-            <option value="pt">Português</option>
-            <option value="nl">Nederlands</option>
-            <option value="pl">Polski</option>
-            <option value="tr">Türkçe</option>
-            <option value="ru">Русский</option>
-            <option value="uk">Українська</option>
-            <option value="ar">العربية</option>
-            <option value="hi">हिन्दी</option>
-            <option value="zh-CN">中文 (简体)</option>
-            <option value="ja">日本語</option>
-            <option value="ko">한국어</option>
-          </select>
-        </label>
       </footer>
     </main>
 
-    <script src="/translate.js" defer></script>
     <script src="/projects.js"></script>
     <script>
       document.addEventListener('click', function (event) {
