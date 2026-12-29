@@ -3,4 +3,5 @@
 - add like current time in the uk and/or my age to 2dp lol, like trulle's site
 - choose a proper license / copyright 
 - try to get ?utm tracking working external to vercel
-- links/contact feels confusing, maybe just have one `/contact` page with most of my links on it and shrink the home links to projects/contact/etc so everything lives in one place
+- links/contact feels confusing sooooo maybe just have one `/contact` page with most of my links on it and shrink the home links to projects/contact/etc so everything lives in one place
+- add gideon + brny's button
