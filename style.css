@@ -471,13 +471,21 @@ h3 {
 #google_translate_element,
 iframe.goog-te-banner-frame,
 .goog-te-banner-frame,
+iframe.skiptranslate,
+iframe[class*="ORHb-OEVmcd"],
+iframe[src*="translate.google"],
+div.skiptranslate > iframe,
+body > .skiptranslate,
+.goog-te-gadget,
 #goog-gt-tt,
+#goog-gt-vt,
 .goog-te-balloon-frame {
   display: none !important;
 }
 
 body {
   top: 0 !important;
+  position: relative !important;
 }
 
 .goog-text-highlight {

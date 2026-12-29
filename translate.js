@@ -73,6 +73,14 @@
 
   if (lang === 'en') return
 
+  // keep the Google cookie in sync with the saved choice (e.g. if cookies were cleared)
+  if (cookieLang !== lang) {
+    document.cookie = 'googtrans=/en/' + encodeURIComponent(lang) + '; max-age=31536000; path=/; SameSite=Lax'
+  }
+
+  document.documentElement.style.setProperty('margin-top', '0', 'important')
+  document.body.style.setProperty('top', '0', 'important')
+
   window.googleTranslateElementInit = function () {
     new window.google.translate.TranslateElement(
       {
