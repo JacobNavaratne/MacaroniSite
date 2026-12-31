@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>hack club and me - jacob</title>
+    <meta name="description" content="More stuff, buttons and stats by Jacob." />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,200..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css?v=4" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="intro">
+        <p class="back"><a href="/">&lt;- back</a></p>
+        <h1>what have i done with hack club?</h1>
+        <p class="lede">this includes all the stuff i have run, and just random stuff yay</p>
+      </section>
+
+      <footer class="foot">
+        <p>© 2026 Jacob</p>
+        <a href="https://github.com/JacobNavaratne/MacaroniSite/" target="_blank" rel="noopener">open the github repo</a>
+        <label class="lang-wrap">
+          <span class="sr-only">Language</span>
+          <select class="lang-select" data-lang-select aria-label="Language">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="it">Italiano</option>
+            <option value="pt">Português</option>
+            <option value="nl">Nederlands</option>
+            <option value="pl">Polski</option>
+            <option value="tr">Türkçe</option>
+            <option value="ru">Русский</option>
+            <option value="uk">Українська</option>
+            <option value="ar">العربية</option>
+            <option value="hi">हिन्दी</option>
+            <option value="zh-CN">中文 (简体)</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+          </select>
+        </label>
+      </footer>
+    </main>
+
+    <script>
+      const button = document.getElementById('copy-my-button')
+      const note = document.getElementById('copy-note')
+      const defaultNote = note.textContent
+      const snippet =
+        '<a href="https://jacob.navaratne.uk/?utm_source=button-site&utm_campaign=button-on-external-site" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/JacobNavaratne/MacaroniSite/refs/heads/main/88x32-macaroni-button.png" alt="Jacob Navaratne" width="88" height="31" /></a>'
+
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text)
+          return true
+        } catch (e) {}
+
+        const field = document.createElement('textarea')
+        field.value = text
+        field.setAttribute('readonly', '')
+        field.style.position = 'fixed'
+        field.style.opacity = '0'
+        document.body.appendChild(field)
+        field.select()
+
+        let ok = false
+        try {
+          ok = document.execCommand('copy')
+        } catch (e) {}
+        field.remove()
+        return ok
+      }
+
+      let timer
+      button.addEventListener('click', async () => {
+        const ok = await copyText(snippet)
+        note.textContent = ok ? 'copied!' : 'copy failed'
+        clearTimeout(timer)
+        timer = setTimeout(() => {
+          note.textContent = defaultNote
+        }, 1800)
+      })
+    </script>
+    <script src="/translate.js?v=3" defer></script>
+    <script>
+      document.addEventListener('click', function (event) {
+        var link = event.target.closest && event.target.closest('a[href="/"]')
+        if (!link) return
+        try {
+          sessionStorage.setItem('macaroni-skip-intro', '1')
+        } catch (e) {}
+      })
+    </script>
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </body>
+</html>
